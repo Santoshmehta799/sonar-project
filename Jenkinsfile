@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     tools {
-        sonar-scanner 'sonar-scanner-3.3.0.1492'
+        sonar-scanner 'sonar-scanner'
     }
 
     stages {
