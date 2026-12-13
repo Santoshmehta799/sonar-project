@@ -1,13 +1,12 @@
 pipeline {
     agent any
 
-    tools {
-        SonarRunner 'sonar-scanner-3.3.0.1492'
-    }
-
     stages {
         stage('SonarQube Analysis') {
             steps {
+                script{
+                    def scannerHome = tool 'sonar-scanner'
+                }
                 withSonarQubeEnv('sonarqube') {
                     sh '''
                         sonar-scanner \
