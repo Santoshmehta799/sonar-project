@@ -9,11 +9,11 @@ pipeline {
                 }
                 withSonarQubeEnv('sonarqube') {
                     sh '''
-                        sonar-scanner \
+                        pysonar \
                         -Dsonar.projectKey=python-app \
                         -Dsonar.sources=. \
-                        -Dsonar.host.url=http://34.229.77.14:9000 \
-                        -Dsonar.login=$SONAR_TOKEN
+                        --sonar-host-url=http://54.227.159.214:9000 \
+                        --sonar-token=$SONAR_TOKEN
                     '''
                 }
             }
